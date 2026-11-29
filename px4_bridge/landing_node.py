@@ -11,13 +11,15 @@ Deney durum makinesi (iniş mantığından ayrı):
   BEKLE -> (offboard + arm) -> KALKIS -> BASLANGIC (pad üstü başlangıç noktasında 3 s bekle, orijini kur) -> INIS -> BITTI
 Kullanım (🐧, `ros` sonrası, px4_bridge/ içinden):  python3 landing_node.py [--no-rl] [--tag ad] [--dx 0.3 --dy -0.2 --h 0.8]
 """
-import sys, pathlib, argparse, csv, time, math
+import sys, pathlib, argparse, csv, time, math, threading
 PROJ = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(PROJ))
 import numpy as np, cv2, rclpy
 from rclpy.node import Node
+from rclpy.clock import Clock, ClockType
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, HistoryPolicy
 from sensor_msgs.msg import Image, CameraInfo
-from tf2_msgs.msg import TFMessage
+from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Twist
 from px4_msgs.msg import (OffboardControlMode, TrajectorySetpoint, VehicleCommand, VehicleOdometry,
                           VehicleStatus, VehicleLandDetected)
 from scipy.spatial.transform import Rotation
@@ -48,8 +50,7 @@ R_FLU_CAM = Rotation.from_euler("y", np.pi / 2).as_matrix()      # camera_link p
 R_LINK_OPT = np.array([[0.0, 0.0, 1.0], [-1.0, 0.0, 0.0], [0.0, -1.0, 0.0]])  # Adım C ile aynı
 YAW_NED = math.pi / 2        # burun doğuya (ENU yaw 0) — PyBullet'teki gibi
 MODEL_Z_REST = 0.013         # dron modeli yerde dururken model orijini ayak altının 0.013 m altında (Gazebo ölçümü)
-PAD_TOP_W    = 0.001         # pad yüzeyi (dünya z)
-
+PLAT_TOP    = 0.051         # platform odometri noktası (kutu merkezi) -> pad yüzeyi: kutu yarı yüksekliği 0.05 + 1 mm
 PX4_QOS = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.TRANSIENT_LOCAL,
                      history=HistoryPolicy.KEEP_LAST, depth=1)
 
@@ -65,38 +66,70 @@ class LandingNode(Node):
         self.pub_mode = self.create_publisher(OffboardControlMode, "/fmu/in/offboard_control_mode", PX4_QOS)
         self.pub_sp   = self.create_publisher(TrajectorySetpoint, "/fmu/in/trajectory_setpoint", PX4_QOS)
         self.pub_cmd  = self.create_publisher(VehicleCommand, "/fmu/in/vehicle_command", PX4_QOS)
-        self.create_subscription(VehicleOdometry, "/fmu/out/vehicle_odometry", self.on_odom, PX4_QOS)
-        self.create_subscription(VehicleStatus, "/fmu/out/vehicle_status_v1", self.on_status, PX4_QOS)
-        self.create_subscription(VehicleLandDetected, "/fmu/out/vehicle_land_detected", self.on_land, PX4_QOS)
+        self.create_subscription(VehicleOdometry, "/fmu/out/vehicle_odometry", self._olcumlu("odom", self.on_odom), PX4_QOS)
+        self.create_subscription(VehicleStatus, "/fmu/out/vehicle_status_v1", self._olcumlu("status", self.on_status), PX4_QOS)
+        self.create_subscription(VehicleLandDetected, "/fmu/out/vehicle_land_detected", self._olcumlu("land", self.on_land), PX4_QOS)
         # kamera (ros_gz_bridge)
-        self.create_subscription(Image, "/camera/image", self.on_image, 1)
-        self.create_subscription(CameraInfo, "/camera/camera_info", self.on_info, 1)
-        # gerçek konum (yalnız KAYIT/değerlendirme için; kontrolde kullanılmaz): ilk kayıt = dron modeli (ayak hizası)
-        self.truth = None
-        self.create_subscription(TFMessage, "/gz/poses", self.on_truth, 1)
+        self.create_subscription(Image, "/camera/image", self._olcumlu("image", self.on_image), 1)
+        self.create_subscription(CameraInfo, "/camera/camera_info", self._olcumlu("info", self.on_info), 1)
+        # Gazebo'nun GERÇEK konum/hızları — yalnız deney yönetimi (başlangıç noktası, platformu sürmek) ve hakem
+        # (bitiş/başarı) için. İniş zinciri (kamera -> IMM -> kapı -> güdüm -> RL) bunları hiç görmez.
+        self.truth = self.plat = self.plat_v = None
+        self.create_subscription(Odometry, "/gz/drone_odom", self._olcumlu("truth", self.on_truth), 1)
+        self.create_subscription(Odometry, "/gz/plat_odom", self._olcumlu("plat", self.on_plat), 1)
+        self.pub_plat = self.create_publisher(Twist, "/platform/cmd_vel", 1)
         self.odom = self.status = self.land = self.K = None
         self.frame, self.frame_id = None, 0
         self.state, self.n = "BEKLE", 0
         self._warned = False
         self.pad_samples = []
-        out = PROJ / "reports/faz8_d"; out.mkdir(parents=True, exist_ok=True)
+        out = PROJ / "reports/faz8_e"; out.mkdir(parents=True, exist_ok=True)
         # Kayıt BELLEKTE tutulur, uçuş bitince yazılır: 30 Hz döngüde /mnt/c'ye (Windows diski) yazmak döngüyü
         # yavaşlatabilir; döngü 1 s'den uzun durursa PX4 "offboard sinyal kaybı" failsafe'ine geçer.
         self.log_path, self.rows = out / f"{a.tag}.csv", []
         self.rows.append(["t", "state", "phase", "hold", "meas", "x", "y", "z", "vx", "vy", "vz",
                            "px", "py", "pz", "tx", "ty", "tz", "a0", "a1", "a2",
-                           "gx", "gy", "gz", "reset_z", "landed"])
+                           "gx", "gy", "gz", "plx", "ply", "plz", "reset_z", "landed"])
         self.result = None
-        self.create_timer(DT, self.tick)
+        self.create_timer(DT, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))   # sistem saati WSL'de geri atlıyor 
+        threading.Thread(target=self._bekci, daemon=True).start()
         self.get_logger().info(f"basladi | RL {'KAPALI' if a.no_rl else 'ACIK'} | kayit: {out / (a.tag + '.csv')}")
 
-    # ------------------------------------------------------------------ abonelikler
+    # ------------------------------------------------------------------ PX4 callback'leri
+
+    def _olcumlu(self, ad, fn):
+        """Bir geri çağrıyı (fn) sarar: 0.3 s'den uzun sürerse uyarı basar."""
+        def sarili(m):
+            t0 = time.monotonic()
+            fn(m)
+            sure = time.monotonic() - t0
+            if sure > 0.3:
+                self.get_logger().warn(f"GERI CAGRI YAVAS {ad} {sure:.2f} s | durum={self.state}")
+        return sarili
+
+    def _bekci(self):
+        """ROS'tan bağımsız iş parçacığı: 50 ms'de bir uyanır. Kendisi de geç uyanırsa TÜM süreç durmuş demektir."""
+        son = time.monotonic()
+        while True:
+            time.sleep(0.05)
+            simdi = time.monotonic()
+            if simdi - son > 0.3:
+                print(f"BEKCI: tum surec {simdi - son:.2f} s durdu | durum={self.state}", flush=True)
+            son = simdi
+
     def on_odom(self, m):   self.odom = m
     def on_status(self, m): self.status = m
     def on_land(self, m):   self.land = m
-    def on_truth(self, m):
-        tr = m.transforms[0].transform.translation
-        self.truth = np.array([tr.x, tr.y, tr.z])
+    def on_truth(self, m):                      # dron modeli -> AYAK ALTI (dünya)
+        p = m.pose.pose.position
+        self.truth = np.array([p.x, p.y, p.z + MODEL_Z_REST])
+    def on_plat(self, m):                       # platform -> PAD YÜZEYİ MERKEZİ (dünya) + hızı
+        p, v = m.pose.pose.position, m.twist.twist.linear
+        self.plat = np.array([p.x, p.y, p.z + PLAT_TOP])
+        self.plat_v = np.array([v.x, v.y, v.z])
+    def drive_platform(self, vx, vy):
+        t = Twist(); t.linear.x, t.linear.y = float(vx), float(vy)
+        self.pub_plat.publish(t)
     def on_info(self, m):
         self.K = np.array(m.k, dtype=np.float64).reshape(3, 3)
         self.dist = np.array(m.d, dtype=np.float64) if len(m.d) else np.zeros(5)
@@ -115,12 +148,12 @@ class LandingNode(Node):
                            from_external=True)
         self.pub_cmd.publish(c)
 
-    def send_setpoint(self, p_enu_body):
-        """p_enu_body: GÖVDE MERKEZİ hedefi (yerel ENU)."""
+    def send_setpoint(self, p_enu_body, v_enu=None):
+        """p_enu_body: GÖVDE MERKEZİ hedefi (yerel ENU). v_enu: istenirse hız ileri beslemesi (yerel ENU, m/s)."""
         self.pub_mode.publish(OffboardControlMode(timestamp=self.now_us(), position=True))
         sp = TrajectorySetpoint(timestamp=self.now_us())
         sp.position = [float(v) for v in ned_from_enu(p_enu_body)]
-        sp.velocity = [math.nan] * 3
+        sp.velocity = [math.nan] * 3 if v_enu is None else [float(v) for v in ned_from_enu(v_enu)]
         sp.acceleration = [math.nan] * 3
         sp.yaw = YAW_NED
         self.pub_sp.publish(sp)
@@ -149,7 +182,15 @@ class LandingNode(Node):
         return None if res is None else res["z"]
 
     # ------------------------------------------------------------------ 30 Hz döngü
+
     def tick(self):
+        t0 = time.monotonic()
+        self._tick_govde()
+        sure = time.monotonic() - t0
+        if sure > 0.3:
+            self.get_logger().warn(f"TICK ICI YAVAS {sure:.2f} s | durum={self.state}")
+
+    def _tick_govde(self):
         now = time.monotonic()
         if getattr(self, "_t_last", None) is not None:
             gap = now - self._t_last
@@ -157,8 +198,10 @@ class LandingNode(Node):
             if gap > 0.3:
                 self.get_logger().warn(f"DONMA {gap:.2f} s | durum={self.state} k={getattr(self, 'k', 0)}")
         self._t_last = now
-        if self.odom is None or self.status is None:
+        if self.odom is None or self.status is None or self.truth is None or self.plat is None:
             return
+        moving = self.state == "INIS"                   # platform yalnız iniş sırasında hareket eder (env'de t=0'dan)
+        self.drive_platform(self.a.vx if moving else 0.0, self.a.vy if moving else 0.0)
         self.n += 1
         p, v, R, q, w = self.drone_state()
         st = self.status
@@ -176,6 +219,7 @@ class LandingNode(Node):
                         self._warned = True
                     self.n = 0; return
                 self.home = p.copy()                    # hazır: kalkış noktasını kaydet
+                self.off = p - self.truth
 
             self.send_setpoint(self.home)
             if self.n > CTRL_HZ:
@@ -189,7 +233,8 @@ class LandingNode(Node):
             return
 
         a = self.a
-        start = np.array([a.pad_x + a.dx, a.pad_y + a.dy, self.home[2] + a.h])   # gövde hedefi (home = yerdeki gövde)
+        goal_w = self.plat + np.array([a.dx, a.dy, a.h])   # başlangıç noktası: pad'e göre, dünyada, AYAK hizası
+        start = goal_w + self.off                  # aynı noktanın PX4 yerel çerçevesindeki GÖVDE karşılığı
         if self.state == "KALKIS":                      # önce dikey çık, sonra başlangıç noktasına git
             tgt = np.array([self.home[0], self.home[1], start[2]]) if p[2] < start[2] - 0.15 else start
             self.send_setpoint(tgt)
@@ -268,19 +313,17 @@ class LandingNode(Node):
         hold = self.gate.step(pos, v, self.plat_pos_est, self.plat_vel_est, self.steps_since_meas)
         base, phase = self.guid.position_command(pos, v, self.plat_pos_est, self.plat_vel_est, DT, hold=hold)
         target = base + RES_SCALE * act
-        self.send_setpoint(target + self.origin + np.array([0.0, 0.0, FOOT]))
+        self.send_setpoint(target + self.origin + np.array([0.0, 0.0, FOOT]), v_enu=self.plat_vel_est)
         t = self.k * DT
         self.rows.append([f"{t:.3f}", self.state, phase, int(hold), int(z is not None), *np.round(pos, 4),
                            *np.round(v, 4), *np.round(self.plat_pos_est, 4), *np.round(target, 4), *np.round(act, 4),
-                           *(np.round(self.truth, 4) if self.truth is not None else [""] * 3),
+                            *np.round(self.truth, 4), *np.round(self.plat, 4),
                            self.odom.reset_counter, int(bool(self.land and self.land.landed))])
         # 4) bitiş — PyBullet env gibi GERÇEK durumla (env'in terminated/is_success'i de gerçek durumu kullanır):
         #    başarı = yatay < 0.3, h < 0.05, |v_rel| < 0.5. Kontrol zinciri gerçek konumu hiç görmez.
-        if self.truth is None:
-            return
-        h = self.truth[2] + MODEL_Z_REST - PAD_TOP_W                      # ayak altı − pad üstü (m)
-        horiz = np.linalg.norm(self.truth[:2] - np.array([self.a.pad_x, self.a.pad_y]))
-        vrel = np.linalg.norm(v)                                           # pad sabit
+        h = self.truth[2] - self.plat[2]                                   # ayak altı − pad yüzeyi (m)
+        horiz = np.linalg.norm(self.truth[:2] - self.plat[:2])
+        vrel = np.linalg.norm(v - self.plat_v)                             # dron (PX4) − platform (Gazebo)                                    
         touched = h < 0.05 or (self.land is not None and self.land.landed)
         if touched or t > EP_LEN:
             ok = touched and horiz < 0.3 and vrel < 0.5
@@ -300,9 +343,13 @@ def main():
     ap.add_argument("--tag", default="d_deneme")
     ap.add_argument("--pad-x", type=float, default=1.5, help="pad konumu, yerel ENU (dünya dosyasındaki pose)")
     ap.add_argument("--pad-y", type=float, default=0.0)
+
+
+    ap.add_argument("--vx", type=float, default=0.0, help="platform hızı, doğu (m/s); iniş başlayınca")
+    ap.add_argument("--vy", type=float, default=0.0, help="platform hızı, kuzey (m/s)")
     ap.add_argument("--dx", type=float, default=0.3, help="başlangıç: pad'e göre yatay ofset (m)")
     ap.add_argument("--dy", type=float, default=-0.2)
-    ap.add_argument("--h", type=float, default=0.8, help="başlangıç: ayakların yerden yüksekliği (m)")
+    ap.add_argument("--h", type=float, default=0.8, help="başlangıç: ayakların pad'den yüksekliği (m)")
     a = ap.parse_args()
     rclpy.init(); node = LandingNode(a)
     try:
