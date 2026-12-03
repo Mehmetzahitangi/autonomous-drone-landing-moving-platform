@@ -176,12 +176,6 @@ bunu adresleme yolu CBF'tir ama yukarıdaki maliyetlerle.
 | `reports/sac_rarl.zip`, `vecnorm_rarl.pkl` | RARL modeli |
 | `reports/faz5_shielded/` | Shielded retrain modeli + best + eval |
 | `rl/train_dr.py`, `train_rarl.py`, `train_shielded.py` | Eğitim scriptleri |
-| `rl/diag_rarl.py` | 3'lü dayanıklılık karşılaştırması |
-| `rl/diag_integre.py` | faz4c CBF kapalı vs açık (bolt-on) |
-| `rl/diag_shielded.py` | faz4c vs shielded doğrulaması |
-| `rl/diag_failtype.py` | Başarısızlık türü dökümü (kırım vs ıskalama) |
-| `reports/ILERI_CALISMA_NOTLARI.md` | Kavram arşivi (tork bug, warm-start dersleri, CBF) |
-| `reports/FINAL_ENTEGRE_SISTEM_ONERISI.md` | Entegre sistem önerisi |
 
 ---
 

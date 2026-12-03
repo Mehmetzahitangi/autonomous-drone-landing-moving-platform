@@ -1,0 +1,123 @@
+pybullet build time: Oct 21 2026 17:42:15
+C:\Users\USER\miniconda3\envs\inis_drone\Lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\USER\miniconda3\envs\inis_drone\Lib\site-packages\gymnasium\spaces\box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+KONFIG: {"tag": "b1g_hizala_gauss", "model": "faz4c", "sensor": "gauss", "use_cbf": false, "cam_cfg": {"hz": 15.0, "latency_s": 0.1, "latency_jitter_s": 0.02, "degrade": true, "exposure_s": 0.008, "optics_sigma": 0.6, "noise_std": 4.0, "gain_range": [0.6, 1.3], "gain_jitter": 0.05, "att_bias_deg": 0.5, "att_noise_deg": 0.2, "corner_refine": "subpix"}, "n": 100, "seed0": 0, "ep_len": 12.0, "env": {"align_cfg": {}}, "no_rl": false, "align_cfg": {"r0": 0.1, "k": 0.3, "vtol": null, "stale_max": 10, "commit_h": 0.12, "climb_after": null, "z_search": 0.6}}
+seed     sonuc  t(s)     vz   vxy horiz tespit% maxBayat estOrt estMax
+   0    BASARI  2.77   0.17  0.18  0.09   100.0        0   3.5c   5.9c
+   1    BASARI  1.80   0.09  0.21  0.07   100.0        0   2.4c   6.9c
+   2    BASARI  1.67   0.12  0.08  0.09   100.0        0   2.2c   6.6c
+   3    BASARI  2.43   0.13  0.30  0.07   100.0        0   2.5c   4.5c
+   4    BASARI  4.73  -0.04  0.31  0.30   100.0        0   3.9c  10.3c
+   5    BASARI  2.20   0.13  0.05  0.04   100.0        0   2.3c   8.6c
+   6    BASARI  2.20   0.11  0.14  0.12   100.0        0   3.3c   8.7c
+   7    BASARI  2.70   0.31  0.27  0.09   100.0        0   2.8c   6.6c
+   8    BASARI  1.50   0.21  0.36  0.13   100.0        0   2.8c   7.3c
+   9    BASARI  2.77   0.20  0.21  0.06   100.0        0   2.6c   7.6c
+  10    BASARI  2.27   0.17  0.04  0.15   100.0        0   2.8c   5.6c
+  11    BASARI  3.60   0.10  0.26  0.06   100.0        0   2.3c   6.0c
+  12    BASARI  3.60   0.04  0.23  0.05   100.0        0   2.3c   5.9c
+  13    BASARI  1.60   0.02  0.10  0.08   100.0        0   3.3c   9.7c
+  14    BASARI  1.70   0.10  0.27  0.17   100.0        0   3.0c   5.0c
+  15    BASARI  3.00   0.08  0.10  0.06   100.0        0   1.8c   4.1c
+  16    BASARI  2.57   0.08  0.23  0.05   100.0        0   3.0c   5.8c
+  17    BASARI  2.13   0.16  0.24  0.14   100.0        0   2.9c   8.5c
+  18    BASARI  3.60   0.17  0.27  0.11   100.0        0   2.6c   7.2c
+  19    BASARI  2.23   0.12  0.25  0.07   100.0        0   2.5c   5.3c
+  20    BASARI  2.23   0.15  0.23  0.14   100.0        0   3.7c   7.6c
+  21    BASARI  2.30   0.15  0.25  0.05   100.0        0   2.1c   6.6c
+  22    BASARI  2.23   0.18  0.02  0.06   100.0        0   2.4c   7.0c
+  23    BASARI  2.87   0.16  0.29  0.11   100.0        0   3.3c   8.3c
+  24    BASARI  2.67   0.16  0.34  0.09   100.0        0   3.6c   9.4c
+  25    BASARI  1.67   0.10  0.11  0.11   100.0        0   2.9c   5.1c
+  26    BASARI  3.13   0.03  0.37  0.18   100.0        0   2.7c   6.6c
+  27    BASARI  3.33   0.14  0.15  0.14   100.0        0   3.1c   7.0c
+  28    BASARI  3.27   0.11  0.03  0.07   100.0        0   2.4c   7.4c
+  29    BASARI  2.10   0.16  0.13  0.12   100.0        0   2.8c   7.8c
+  30    BASARI  3.23   0.11  0.23  0.05   100.0        0   2.0c   5.6c
+  31    BASARI  3.00   0.18  0.39  0.08   100.0        0   2.5c   7.7c
+  32    BASARI  2.27   0.08  0.17  0.08   100.0        0   3.4c   7.1c
+  33    BASARI  2.10   0.18  0.21  0.13   100.0        0   3.2c   7.3c
+  34    BASARI  2.47   0.10  0.25  0.11   100.0        0   2.5c   5.9c
+  35    BASARI  1.67   0.19  0.20  0.11   100.0        0   3.0c   6.2c
+  36    BASARI  2.70   0.12  0.48  0.13   100.0        0   3.0c   6.7c
+  37    BASARI  3.07   0.12  0.18  0.05   100.0        0   2.8c   5.9c
+  38    BASARI  1.80   0.11  0.17  0.04   100.0        0   2.9c   6.8c
+  39    BASARI  2.40   0.27  0.03  0.14   100.0        0   3.2c   5.7c
+  40    BASARI  1.97   0.13  0.09  0.12   100.0        0   3.4c   6.4c
+  41    BASARI  2.23   0.17  0.05  0.06   100.0        0   2.8c   7.4c
+  42    BASARI  3.00   0.15  0.25  0.17   100.0        0   2.9c   6.2c
+  43    BASARI  2.67   0.32  0.22  0.05   100.0        0   2.4c   7.3c
+  44    BASARI  1.73   0.09  0.13  0.05   100.0        0   2.9c   5.9c
+  45    BASARI  3.07   0.23  0.11  0.05   100.0        0   2.7c   5.6c
+  46    BASARI  2.80   0.15  0.24  0.13   100.0        0   2.6c   5.2c
+  47    BASARI  1.33   0.24  0.09  0.08   100.0        0   2.3c   4.4c
+  48    BASARI  2.20   0.01  0.26  0.04   100.0        0   2.5c   7.8c
+  49    BASARI  2.77   0.08  0.24  0.06   100.0        0   2.2c   5.8c
+  50    BASARI  2.00   0.12  0.06  0.07   100.0        0   2.8c   5.8c
+  51    BASARI  1.97   0.18  0.12  0.05   100.0        0   2.1c   4.3c
+  52    BASARI  2.73   0.15  0.07  0.06   100.0        0   2.9c   9.6c
+  53    BASARI  1.67   0.19  0.06  0.08   100.0        0   2.0c   4.0c
+  54    BASARI  2.23   0.13  0.11  0.07   100.0        0   2.8c   6.4c
+  55    BASARI  3.00   0.09  0.10  0.15   100.0        0   3.5c   7.5c
+  56    BASARI  2.03   0.02  0.14  0.04   100.0        0   3.0c   5.9c
+  57    BASARI  2.53   0.13  0.26  0.09   100.0        0   2.8c   7.7c
+  58    BASARI  2.27   0.01  0.29  0.14   100.0        0   3.2c   5.7c
+  59    BASARI  2.70   0.22  0.25  0.07   100.0        0   2.8c   6.4c
+  60    BASARI  2.33   0.15  0.02  0.02   100.0        0   2.4c   6.8c
+  61    BASARI  2.40   0.10  0.15  0.07   100.0        0   2.9c   7.8c
+  62    BASARI  2.53   0.21  0.28  0.10   100.0        0   2.9c   8.9c
+  63    BASARI  2.00   0.11  0.09  0.01   100.0        0   2.2c   4.9c
+  64    BASARI  1.77   0.12  0.10  0.07   100.0        0   2.8c   4.4c
+  65    BASARI  1.67   0.09  0.07  0.05   100.0        0   1.9c   6.9c
+  66    BASARI  1.70   0.13  0.15  0.06   100.0        0   2.5c   5.2c
+  67    BASARI  3.10   0.16  0.28  0.12   100.0        0   3.0c   5.8c
+  68    BASARI  2.80   0.02  0.18  0.08   100.0        0   3.0c   6.0c
+  69    BASARI  3.53   0.12  0.33  0.15   100.0        0   2.6c   6.9c
+  70    BASARI  1.67   0.16  0.18  0.13   100.0        0   3.1c   6.8c
+  71    BASARI  2.60   0.10  0.05  0.23   100.0        0   4.2c   8.8c
+  72    BASARI  2.87   0.12  0.16  0.07   100.0        0   2.9c   5.3c
+  73    BASARI  2.23   0.24  0.39  0.06   100.0        0   2.3c   5.8c
+  74    BASARI  1.63   0.12  0.41  0.02   100.0        0   2.3c   4.4c
+  75    BASARI  2.00   0.15  0.26  0.04   100.0        0   2.6c   8.7c
+  76    BASARI  2.70   0.17  0.12  0.07   100.0        0   2.8c   4.9c
+  77    BASARI  2.23   0.10  0.04  0.12   100.0        0   3.5c   6.1c
+  78     KIRIM  3.63   0.10  0.67  0.06   100.0        0   2.9c   5.3c
+  79    BASARI  2.93   0.23  0.10  0.07   100.0        0   2.8c   5.9c
+  80    BASARI  1.67   0.12  0.06  0.04   100.0        0   2.7c   7.2c
+  81    BASARI  2.03   0.06  0.30  0.07   100.0        0   2.6c   6.4c
+  82    BASARI  2.33   0.17  0.17  0.03   100.0        0   2.0c   5.6c
+  83    BASARI  2.40   0.10  0.14  0.04   100.0        0   3.3c   6.3c
+  84    BASARI  2.50   0.15  0.15  0.01   100.0        0   2.4c   6.7c
+  85    BASARI  2.37   0.15  0.44  0.08   100.0        0   2.5c   5.4c
+  86    BASARI  1.43   0.09  0.28  0.17   100.0        0   2.7c   4.6c
+  87    BASARI  3.57   0.28  0.10  0.19   100.0        0   3.2c   5.2c
+  88    BASARI  2.57   0.25  0.21  0.20   100.0        0   2.7c   6.7c
+  89    BASARI  1.97   0.08  0.08  0.06   100.0        0   2.7c   6.7c
+  90    BASARI  2.07   0.17  0.21  0.06   100.0        0   2.8c   6.1c
+  91    BASARI  2.17   0.08  0.07  0.06   100.0        0   2.5c   8.7c
+  92    BASARI  1.83   0.15  0.16  0.11   100.0        0   2.6c   5.7c
+  93    BASARI  2.40   0.14  0.17  0.10   100.0        0   2.4c   4.7c
+  94    BASARI  2.43   0.12  0.04  0.08   100.0        0   2.5c   5.3c
+  95    BASARI  2.30   0.07  0.12  0.01   100.0        0   2.4c   6.4c
+  96    BASARI  1.97   0.16  0.11  0.11   100.0        0   2.7c   5.5c
+  97    BASARI  3.53   0.16  0.39  0.20   100.0        0   3.1c  10.9c
+  98    BASARI  1.50   0.08  0.22  0.05   100.0        0   2.8c   8.8c
+  99    BASARI  3.77   0.17  0.02  0.10   100.0        0   3.4c   5.6c
+
+======================================================================
+[b1g_hizala_gauss] BASARI 99/100 = 99%   (%95 GA: 95–100%)
+sonuclar: {'BASARI': 99, 'KIRIM': 1}
+tespit orani ort: 100.0%   maks bayatlik medyan: 0 adim   kestirim hatasi ort: 2.8 cm
+bekleme orani ort: 26%   bolum suresi ort: 2.44 s
+KIRIM ort |vz|=0.10  ort vxy=0.67 m/s (hangisi buyukse sorun o)
+sure: 0.3 dk   cikti: C:\Zahit\PROJELER\Hareketli_Platforma_Otonom_Inis\reports\faz7_eval\b1g_hizala_gauss

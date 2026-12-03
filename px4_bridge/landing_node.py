@@ -11,7 +11,7 @@ Deney durum makinesi (iniş mantığından ayrı):
   BEKLE -> (offboard + arm) -> KALKIS -> BASLANGIC (pad üstü başlangıç noktasında 3 s bekle, orijini kur) -> INIS -> BITTI
 Kullanım (🐧, `ros` sonrası, px4_bridge/ içinden):  python3 landing_node.py [--no-rl] [--tag ad] [--dx 0.3 --dy -0.2 --h 0.8]
 """
-import sys, pathlib, argparse, csv, time, math, threading
+import sys, pathlib, argparse, csv, time, math, threading, json
 PROJ = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(PROJ))
 import numpy as np, cv2, rclpy
 from rclpy.node import Node
@@ -54,6 +54,9 @@ PLAT_TOP    = 0.051         # platform odometri noktası (kutu merkezi) -> pad y
 PX4_QOS = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.TRANSIENT_LOCAL,
                      history=HistoryPolicy.KEEP_LAST, depth=1)
 
+def _sn(st):                                    # ROS zaman damgası -> saniye
+    return st.sec + st.nanosec * 1e-9
+
 
 class LandingNode(Node):
     def __init__(self, a):
@@ -83,7 +86,10 @@ class LandingNode(Node):
         self.state, self.n = "BEKLE", 0
         self._warned = False
         self.pad_samples = []
-        out = PROJ / "reports/faz8_e"; out.mkdir(parents=True, exist_ok=True)
+        self.diag = dict(kare=0, etiket=0, cozum=0)  # TEŞHİS (BASLANGIC)
+        self.gec = dict(varis_gz=[], varis_px4=[], kullanim_gz=[], isleme=[])   # G1: kamera gecikmesi (s)
+        self.truth_stamp = None
+        out = PROJ / a.outdir; out.mkdir(parents=True, exist_ok=True)
         # Kayıt BELLEKTE tutulur, uçuş bitince yazılır: 30 Hz döngüde /mnt/c'ye (Windows diski) yazmak döngüyü
         # yavaşlatabilir; döngü 1 s'den uzun durursa PX4 "offboard sinyal kaybı" failsafe'ine geçer.
         self.log_path, self.rows = out / f"{a.tag}.csv", []
@@ -123,6 +129,7 @@ class LandingNode(Node):
     def on_truth(self, m):                      # dron modeli -> AYAK ALTI (dünya)
         p = m.pose.pose.position
         self.truth = np.array([p.x, p.y, p.z + MODEL_Z_REST])
+        self.truth_stamp = _sn(m.header.stamp)
     def on_plat(self, m):                       # platform -> PAD YÜZEYİ MERKEZİ (dünya) + hızı
         p, v = m.pose.pose.position, m.twist.twist.linear
         self.plat = np.array([p.x, p.y, p.z + PLAT_TOP])
@@ -135,6 +142,10 @@ class LandingNode(Node):
         self.dist = np.array(m.d, dtype=np.float64) if len(m.d) else np.zeros(5)
     def on_image(self, m):
         self.frame, self.frame_id = m, self.frame_id + 1
+        if self.truth_stamp is not None and self.odom is not None:
+            t_img = _sn(m.header.stamp)
+            self.gec["varis_gz"].append(self.truth_stamp - t_img)
+            self.gec["varis_px4"].append(self.odom.timestamp * 1e-6 - t_img)
 
     # ------------------------------------------------------------------ PX4 yardımcıları
     def now_us(self):
@@ -175,6 +186,7 @@ class LandingNode(Node):
         rgb = np.frombuffer(m.data, np.uint8).reshape(m.height, m.width, -1)[:, :, :3]
         gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         corners, ids = detect_tags(gray, self.det)
+        self._etiket_var = ids is not None          # TEŞHİS: bu karede etiket bulundu mu
         if ids is None:
             return None
         M_cw = R @ R_FLU_CAM @ R_LINK_OPT
@@ -247,17 +259,32 @@ class LandingNode(Node):
 
         if self.state == "BASLANGIC":                   # dur, pad'i ölç, orijini kur
             self.send_setpoint(start)
-            if self.frame_id % 2 == 0:
+            if self.frame_id != getattr(self, "_bas_fid", -1):
+                self._bas_fid = self.frame_id
+                self._etiket_var = False
                 z = self.measure_pad(p, R)
+                self.diag["kare"] += 1
+                self.diag["etiket"] += int(self._etiket_var)
                 if z is not None:
+                    self.diag["cozum"] += 1
                     self.pad_samples.append(z)
             if time.time() - self.t_state > 3.0:
+                tilt = math.degrees(math.acos(max(-1.0, min(1.0, R[2, 2]))))
+                self.get_logger().info(f"TESHIS: kare={self.diag['kare']} etiket={self.diag['etiket']} "
+                                       f"cozum={self.diag['cozum']} | egim={tilt:.1f} der | |v|={np.linalg.norm(v):.2f}")
+                if len(self.pad_samples) < 10 and self.frame is not None:
+                    m = self.frame
+                    img = np.frombuffer(m.data, np.uint8).reshape(m.height, m.width, -1)[:, :, :3]
+                    png = self.log_path.with_suffix(".padyok.png")
+                    cv2.imwrite(str(png), cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+                    self.get_logger().info(f"TESHIS: son kare -> {png}")
                 if len(self.pad_samples) < 10:
                     self.get_logger().error(f"pad yeterince gorulmedi ({len(self.pad_samples)} olcum) -> iptal")
                     return self.finish("PAD_YOK")
                 pad0 = np.median(np.array(self.pad_samples), axis=0)
                 self.origin = pad0 - np.array([0.0, 0.0, PLATFORM_TOP])
-                self.get_logger().info(f"pad (yerel ENU) = {np.round(pad0, 3)} | orijin = {np.round(self.origin, 3)}")
+                self.get_logger().info(f"pad (yerel ENU) = {np.round(pad0, 3)} | orijin = {np.round(self.origin, 3)} "
+                                       f"| {len(self.pad_samples)} olcum")
                 self.begin_landing()
             return
 
@@ -296,7 +323,11 @@ class LandingNode(Node):
         z = None
         if self.k % (CTRL_HZ // CAM_HZ) == 0 and self.frame_id != self.last_fid:
             self.last_fid = self.frame_id
+            t0 = time.monotonic()
             zl = self.measure_pad(p, R)
+            self.gec["isleme"].append(time.monotonic() - t0)
+            if self.truth_stamp is not None:
+                self.gec["kullanim_gz"].append(self.truth_stamp - _sn(self.frame.header.stamp))
             z = None if zl is None else zl - self.origin
         self.steps_since_meas = 0 if z is not None else self.steps_since_meas + 1
         xe = np.ravel(self.imm.step(z)[0]) if z is not None else np.ravel(self.imm.predict_only())
@@ -334,6 +365,8 @@ class LandingNode(Node):
 
     def finish(self, why):
         self.send_cmd(VehicleCommand.VEHICLE_CMD_NAV_LAND)
+        if self.result is None:                 # PAD_YOK gibi erken bitişlerde de tabloya sebep düşsün
+            self.result = dict(ok=False, why=why)
         self.state, self.t_state = "BITTI", time.time()
 
 
@@ -350,13 +383,22 @@ def main():
     ap.add_argument("--dx", type=float, default=0.3, help="başlangıç: pad'e göre yatay ofset (m)")
     ap.add_argument("--dy", type=float, default=-0.2)
     ap.add_argument("--h", type=float, default=0.8, help="başlangıç: ayakların pad'den yüksekliği (m)")
+    ap.add_argument("--outdir", default="reports/faz8_e", help="kayıt klasörü (proje köküne göre)")
     a = ap.parse_args()
     rclpy.init(); node = LandingNode(a)
     try:
         rclpy.spin(node)
     except SystemExit:
         pass
+
+    for ad, xs in node.gec.items():
+        if xs:
+            x = np.array(xs) * 1000
+            print(f"GECIKME {ad:12s}: n={len(x):4d}  medyan={np.median(x):6.1f} ms  "
+                  f"p95={np.percentile(x, 95):6.1f} ms  min={x.min():6.1f}  max={x.max():6.1f}", flush=True)
     print("SONUC:", node.result, "| en uzun dongu boslugu:", round(getattr(node, "max_gap", 0.0), 3), "s")
+    print("SONUC_JSON " + json.dumps({"result": node.result, "max_gap": round(getattr(node, "max_gap", 0.0), 3)},
+                                     default=lambda o: o.item() if hasattr(o, "item") else str(o)), flush=True)
     node.destroy_node(); rclpy.shutdown()
 
 

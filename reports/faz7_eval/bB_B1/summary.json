@@ -1,0 +1,60 @@
+{
+  "config": {
+    "tag": "bB_B1",
+    "model": "faz7",
+    "sensor": "aruco",
+    "use_cbf": false,
+    "cam_cfg": {
+      "hz": 15.0,
+      "latency_s": 0.1,
+      "latency_jitter_s": 0.02,
+      "degrade": true,
+      "exposure_s": 0.008,
+      "optics_sigma": 0.6,
+      "noise_std": 4.0,
+      "gain_range": [
+        0.6,
+        1.3
+      ],
+      "gain_jitter": 0.05,
+      "att_bias_deg": 0.5,
+      "att_noise_deg": 0.2,
+      "corner_refine": "subpix"
+    },
+    "n": 20,
+    "seed0": 0,
+    "ep_len": 12.0,
+    "env": {
+      "align_cfg": {}
+    },
+    "no_rl": false,
+    "align_cfg": {
+      "r0": 0.1,
+      "k": 0.3,
+      "vtol": null,
+      "stale_max": 10,
+      "commit_h": 0.12,
+      "climb_after": null,
+      "z_search": 0.6
+    }
+  },
+  "n": 20,
+  "success": 0.85,
+  "success_ci95": [
+    0.6395767041130426,
+    0.9476322080405041
+  ],
+  "outcomes": {
+    "BASARI": 17,
+    "KIRIM": 3
+  },
+  "det_rate_mean": 0.7884191316028228,
+  "max_stale_median": 8.5,
+  "est_err_mean_cm": 5.7041818476709025,
+  "contact_vrel_p95": 0.586560672184901,
+  "crash_vz_mean": 0.16528417414241758,
+  "crash_vxy_mean": 0.5877290052077911,
+  "hold_frac_mean": 0.29868367778280064,
+  "t_end_mean": 2.2216666666666667,
+  "wall_time_min": 1.165341599782308
+}

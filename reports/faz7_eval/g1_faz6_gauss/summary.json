@@ -1,0 +1,46 @@
+{
+  "config": {
+    "tag": "g1_faz6_gauss",
+    "model": "faz6",
+    "sensor": "gauss",
+    "use_cbf": true,
+    "cam_cfg": {
+      "hz": null,
+      "latency_s": 0.0,
+      "latency_jitter_s": 0.0,
+      "degrade": false,
+      "exposure_s": 0.0,
+      "optics_sigma": 0.0,
+      "noise_std": 0.0,
+      "gain_range": [
+        1.0,
+        1.0
+      ],
+      "gain_jitter": 0.0,
+      "att_bias_deg": 0.0,
+      "att_noise_deg": 0.0,
+      "corner_refine": "subpix"
+    },
+    "n": 100,
+    "seed0": 0,
+    "ep_len": 8
+  },
+  "n": 100,
+  "success": 0.9,
+  "success_ci95": [
+    0.8256326956323347,
+    0.9447714583868639
+  ],
+  "outcomes": {
+    "KIRIM": 9,
+    "BASARI": 90,
+    "ISKALA": 1
+  },
+  "det_rate_mean": 1.0,
+  "max_stale_median": 0.0,
+  "est_err_mean_cm": 2.735467860583242,
+  "contact_vrel_p95": 0.5311740689481712,
+  "crash_vz_mean": 0.13806305100702307,
+  "crash_vxy_mean": 0.5291669912597377,
+  "wall_time_min": 0.22769426107406615
+}

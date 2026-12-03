@@ -1,0 +1,47 @@
+{
+  "config": {
+    "tag": "x3_faz4c_aruco_cbf",
+    "model": "faz4c",
+    "sensor": "aruco",
+    "use_cbf": true,
+    "cam_cfg": {
+      "hz": null,
+      "latency_s": 0.0,
+      "latency_jitter_s": 0.0,
+      "degrade": false,
+      "exposure_s": 0.0,
+      "optics_sigma": 0.0,
+      "noise_std": 0.0,
+      "gain_range": [
+        1.0,
+        1.0
+      ],
+      "gain_jitter": 0.0,
+      "att_bias_deg": 0.0,
+      "att_noise_deg": 0.0,
+      "corner_refine": "subpix"
+    },
+    "n": 50,
+    "seed0": 0,
+    "ep_len": 8
+  },
+  "n": 50,
+  "success": 0.6,
+  "success_ci95": [
+    0.4618118910275937,
+    0.7239181021375425
+  ],
+  "outcomes": {
+    "BASARI": 30,
+    "KIRIM": 11,
+    "ISKALA": 7,
+    "DEVRILME": 2
+  },
+  "det_rate_mean": 0.5589138399264381,
+  "max_stale_median": 18.0,
+  "est_err_mean_cm": 5.137474389865122,
+  "contact_vrel_p95": 0.6979734900802755,
+  "crash_vz_mean": 0.19819606238016602,
+  "crash_vxy_mean": 0.5899580394237683,
+  "wall_time_min": 4.085514243443807
+}

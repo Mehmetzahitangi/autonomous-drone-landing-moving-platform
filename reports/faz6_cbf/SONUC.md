@@ -2,7 +2,7 @@
 
 **Tarih:** 2026-11-02
 **Model:** `reports/faz6_cbf/` (SAC, 300k adım, `RES_SCALE=0.05`, **kalkan eğitim döngüsünde açık**)
-**Kod:** `safety/cbf_shield.py` (`VerticalContactCBF`), `env/landing_aviary.py` (`use_cbf` bağlantısı), `rl/diag_cbf.py` (OFF/ON tanı)
+**Kod:** `safety/cbf_shield.py` (`VerticalContactCBF`), `env/landing_aviary.py` (`use_cbf` bağlantısı)
 
 ## Amaç
 RL ajanı tek başına ortalama iyi iniyor ama **temas hızında tehlikeli bir kuyruk** bırakıyor (bazı tohumlarda 2+ m/s çarpma). Güverteye iniş gibi güvenlik-kritik bir görevde ortalama değil **worst-case** önemli. Kontrol Bariyer Fonksiyonu (CBF) kalkanı: ajanın verdiği komutu, güvenli kümeyi terk etmeyecek **en yakın güvenli komuta** projelendiren ince bir katman. "İspatlı güvenlik zarfı" — safe-RL anlatısının çekirdeği.

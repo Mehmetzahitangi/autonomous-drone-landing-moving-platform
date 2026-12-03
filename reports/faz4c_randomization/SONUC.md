@@ -41,7 +41,7 @@ platformlara **10/10** iniyor. `RES_SCALE=0.05` yeterliydi — büyütmeye gerek
   durumda `env.close()`.
 - İzleme için **headless video üreticisi** (`rl/make_video.py`, şimdilik gitignore'da): DIRECT + tinyrenderer
   (CPU) → GPU penceresi yok → donma yok. Örnek çıktı: `reports/faz4c_landing.mp4` (3 başarılı iniş).
-- Sayı için: `python rl/eval_sac.py --no-gui --n 30` veya `diag_landing.py`.
+- Sayı için: `python rl/eval_sac.py --no-gui --n 30`.
 
 ## Sıradaki
 - **C2 — dikey heave**: platform z salınımı (gerçek gemi güvertesi). PLATFORM_TOP hareketli olur;

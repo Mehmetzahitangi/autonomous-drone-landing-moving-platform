@@ -1,0 +1,72 @@
+pybullet build time: Oct 21 2026 17:42:15
+C:\Users\USER\miniconda3\envs\inis_drone\Lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\USER\miniconda3\envs\inis_drone\Lib\site-packages\gymnasium\spaces\box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+KONFIG: {"tag": "x2_faz6_aruco_nocbf", "model": "faz6", "sensor": "aruco", "use_cbf": false, "cam_cfg": {"hz": null, "latency_s": 0.0, "latency_jitter_s": 0.0, "degrade": false, "exposure_s": 0.0, "optics_sigma": 0.0, "noise_std": 0.0, "gain_range": [1.0, 1.0], "gain_jitter": 0.0, "att_bias_deg": 0.0, "att_noise_deg": 0.0, "corner_refine": "subpix"}, "n": 50, "seed0": 0, "ep_len": 8}
+seed     sonuc  t(s)     vz   vxy horiz tespit% maxBayat estOrt estMax
+   0  DEVRILME  2.30   0.25  0.48  0.33    32.9       47   7.8c  15.6c
+   1    BASARI  1.83   0.38  0.24  0.10    55.4       17   2.6c   7.8c
+   2    BASARI  2.13   0.18  0.06  0.04    63.1       15   2.4c   7.0c
+   3    BASARI  1.70   0.16  0.30  0.11    51.9       25   3.1c  10.2c
+   4    ISKALA  2.37   0.16  0.14  0.54    25.0       54  20.7c  47.5c
+   5    BASARI  1.37   0.31  0.25  0.18    61.9       16   4.7c   8.7c
+   6     KIRIM  1.57   0.30  0.48  0.22    60.4       19   4.2c  17.4c
+   7    ISKALA  4.80   0.16  0.36  0.67    15.2      123  27.9c  56.6c
+   8    ISKALA  2.43   0.08  0.04  0.59    32.4       50  17.1c  46.6c
+   9     KIRIM  1.53   0.06  0.78  0.21    29.8       33   7.2c  21.2c
+  10    ISKALA  2.20   0.08  1.18  0.41    28.4       48   8.7c  24.4c
+  11    ISKALA  2.20  -0.00  0.39  0.45    35.8       43   7.2c  17.1c
+  12    ISKALA  2.00   0.04  0.81  0.42    19.7       49  16.3c  28.3c
+  13     KIRIM  1.67   0.22  0.65  0.14    60.8       20   3.7c  12.1c
+  14    BASARI  1.47   0.26  0.40  0.13    66.7       15   2.9c  10.5c
+  15    BASARI  1.77   0.20  0.25  0.18    33.3       36   5.2c  12.3c
+  16     KIRIM  1.47   0.18  0.62  0.13    55.6       20   4.6c  10.0c
+  17    BASARI  2.10   0.01  0.18  0.30    21.9       45   9.2c  19.9c
+  18     KIRIM  1.50   0.08  2.30  0.26    34.8       30   9.8c  22.9c
+  19   TIMEOUT  8.07   0.28  0.13  0.14    80.2       10   4.3c  10.6c
+  20    BASARI  1.60   0.40  0.06  0.21    65.3       17   3.7c  11.7c
+  21  DEVRILME  2.07  -0.05  0.53  0.44    38.1       39   6.4c  14.4c
+  22     KIRIM  1.77   0.13  1.06  0.27    64.8       19   3.7c   9.3c
+  23     KIRIM  1.67   0.38  0.88  0.25    51.0       25   4.3c  14.2c
+  24     KIRIM  1.73   0.24  0.52  0.20    28.3       24   4.6c  14.7c
+  25    BASARI  1.87   0.15  0.13  0.21    64.9       10   2.1c   4.9c
+  26     KIRIM  1.90  -0.33  0.69  0.29    37.9       36   9.2c  21.5c
+  27     KIRIM  1.50   0.17  2.44  0.08    41.3       27   5.4c  21.5c
+  28  DEVRILME  7.60   0.50  0.48  0.43    13.1      199  22.3c  37.9c
+  29    BASARI  1.83   0.18  0.11  0.12    60.7       13   2.7c  10.7c
+  30    ISKALA  1.70   0.01  0.30  0.44    42.3       30   8.2c  23.3c
+  31    ISKALA  1.57   0.33  0.12  0.37    37.5       30   7.6c  13.3c
+  32    BASARI  2.40   0.10  0.36  0.19    69.9       17   3.4c  12.9c
+  33     KIRIM  1.63   0.33  0.92  0.26    52.0       24   4.9c  16.1c
+  34     KIRIM  1.50   0.28  1.63  0.26    43.5       26   4.3c  12.1c
+  35    ISKALA  2.00   0.23  1.34  0.56    39.3       37   8.7c  31.7c
+  36     KIRIM  1.33   0.16  0.54  0.30    48.8       21   6.4c  16.2c
+  37     KIRIM  2.03   0.42  0.50  0.19    45.2       23   3.2c  11.2c
+  38     KIRIM  1.67   0.51  0.34  0.17    58.8       11   3.4c   9.4c
+  39    BASARI  1.70   0.18  0.07  0.14    61.5       20   4.6c  15.6c
+  40     KIRIM  1.80   0.11  0.94  0.12    52.7       26   5.5c  21.3c
+  41     KIRIM  5.27   0.11  1.51  0.26    15.7      134   7.7c  16.2c
+  42     KIRIM  1.83   0.21  1.00  0.27    48.2       29   8.5c  33.2c
+  43     KIRIM  1.83   0.28  0.59  0.29    33.9       37   7.3c  14.1c
+  44     KIRIM  1.57   0.19  0.60  0.15    58.3       20   2.7c   9.1c
+  45     KIRIM  1.67  -0.02  1.47  0.18    37.3       32   5.6c  17.9c
+  46     KIRIM  1.47   0.21  1.13  0.29    51.1       22   3.9c   8.2c
+  47     KIRIM  2.10   0.06  1.00  0.28    39.1       39   9.0c  23.6c
+  48    BASARI  1.60   0.20  0.30  0.09    42.9       28   3.9c  10.3c
+  49     KIRIM  1.63   0.18  0.74  0.05    60.0       20   3.9c  10.6c
+
+======================================================================
+[x2_faz6_aruco_nocbf] BASARI 13/50 = 26%   (%95 GA: 16–40%)
+sonuclar: {'DEVRILME': 3, 'BASARI': 13, 'ISKALA': 9, 'KIRIM': 24, 'TIMEOUT': 1}
+tespit orani ort: 45.4%   maks bayatlik medyan: 26 adim   kestirim hatasi ort: 6.9 cm
+KIRIM ort |vz|=0.22  ort vxy=0.97 m/s (hangisi buyukse sorun o)
+sure: 4.8 dk   cikti: C:\Zahit\PROJELER\Hareketli_Platforma_Otonom_Inis\reports\faz7_eval\x2_faz6_aruco_nocbf

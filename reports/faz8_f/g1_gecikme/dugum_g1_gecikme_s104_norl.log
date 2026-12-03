@@ -1,0 +1,24 @@
+GECIKME varis_gz    : n= 891  medyan= -12.0 ms  p95=   4.0 ms  min= -32.0  max=  16.0
+GECIKME varis_px4   : n= 891  medyan=1796297940224.8 ms  p95=1796297940236.8 ms  min=1796297939799.8  max=1796297940260.8
+GECIKME kullanim_gz : n= 180  medyan=  16.0 ms  p95=  32.0 ms  min= -32.0  max=  36.0
+GECIKME isleme      : n= 180  medyan=   1.2 ms  p95=   1.9 ms  min=   0.8  max=   6.0
+SONUC: {'ok': False, 't': 12.033333333333333, 'h': 0.05110674403263926, 'horiz': 0.038034555919138326, 'vrel': 0.021029824264100872} | en uzun dongu boslugu: 0.039 s
+SONUC_JSON {"result": {"ok": false, "t": 12.033333333333333, "h": 0.05110674403263926, "horiz": 0.038034555919138326, "vrel": 0.021029824264100872}, "max_gap": 0.039}
+[INFO] [1796297934.221981650] [landing_node]: basladi | RL KAPALI | kayit: /mnt/c/Zahit/PROJELER/Hareketli_Platforma_Otonom_Inis/reports/faz8_f/g1_gecikme/ucuslar/g1_gecikme_s104_norl.csv
+[INFO] [1796297952.704936844] [landing_node]: offboard + arm tamam -> KALKIS
+[INFO] [1796297953.440506073] [landing_node]: KALKIS: konum=[ 0.    0.01 -0.06] hedef=[-0.02 -0.03  0.9 ] |v|=0.03
+[INFO] [1796297954.436828397] [landing_node]: KALKIS: konum=[-0.01 -0.01 -0.07] hedef=[-0.02 -0.03  0.9 ] |v|=0.01
+[INFO] [1796297955.437190890] [landing_node]: KALKIS: konum=[-0.   -0.03 -0.04] hedef=[-0.02 -0.03  0.9 ] |v|=0.01
+[INFO] [1796297956.436130802] [landing_node]: KALKIS: konum=[-0.01 -0.02 -0.01] hedef=[-0.02 -0.03  0.9 ] |v|=0.10
+[INFO] [1796297957.437062387] [landing_node]: KALKIS: konum=[-0.05 -0.02  0.2 ] hedef=[-0.02 -0.03  0.9 ] |v|=0.24
+[INFO] [1796297958.436505886] [landing_node]: KALKIS: konum=[-0.03 -0.03  0.43] hedef=[-0.02 -0.03  0.9 ] |v|=0.20
+[INFO] [1796297958.885492166] [landing_node]: KALKIS: konum=[-0.02 -0.02  0.59] hedef=[-0.02 -0.03  0.9 ] |v|=0.15
+[INFO] [1796297959.884880963] [landing_node]: KALKIS: konum=[-0.01 -0.03  0.7 ] hedef=[-0.02 -0.03  0.9 ] |v|=0.10
+[INFO] [1796297960.887161174] [landing_node]: KALKIS: konum=[ 0.07 -0.04  0.8 ] hedef=[1.82 0.17 0.9 ] |v|=0.50
+[INFO] [1796297961.885804212] [landing_node]: KALKIS: konum=[1.18 0.12 0.82] hedef=[1.82 0.17 0.9 ] |v|=1.27
+[INFO] [1796297962.886149538] [landing_node]: KALKIS: konum=[1.86 0.23 0.84] hedef=[1.82 0.17 0.9 ] |v|=0.33
+[INFO] [1796297963.087299140] [landing_node]: baslangic noktasinda -> BASLANGIC (3 s, pad olcumu)
+[INFO] [1796297966.087788194] [landing_node]: TESHIS: kare=64 etiket=43 cozum=43 | egim=0.1 der | |v|=0.04
+[INFO] [1796297966.093944673] [landing_node]: pad (yerel ENU) = [1.439 0.011 0.029] | orijin = [ 1.439  0.011 -0.041] | 43 olcum
+[INFO] [1796297966.098864228] [landing_node]: -> INIS
+[INFO] [1796297978.118575587] [landing_node]: BITTI: BASARISIZ | t=12.0 s h=0.051 yatay=0.038 m |v_rel|=0.02 m/s | phase=TERMINAL

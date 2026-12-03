@@ -1,0 +1,47 @@
+{
+  "config": {
+    "tag": "t2_faz6_ideal",
+    "model": "faz6",
+    "sensor": "aruco",
+    "use_cbf": true,
+    "cam_cfg": {
+      "hz": null,
+      "latency_s": 0.0,
+      "latency_jitter_s": 0.0,
+      "degrade": false,
+      "exposure_s": 0.0,
+      "optics_sigma": 0.0,
+      "noise_std": 0.0,
+      "gain_range": [
+        1.0,
+        1.0
+      ],
+      "gain_jitter": 0.0,
+      "att_bias_deg": 0.0,
+      "att_noise_deg": 0.0,
+      "corner_refine": "subpix"
+    },
+    "n": 100,
+    "seed0": 0,
+    "ep_len": 8
+  },
+  "n": 100,
+  "success": 0.54,
+  "success_ci95": [
+    0.44264685393523856,
+    0.6343935614666815
+  ],
+  "outcomes": {
+    "KIRIM": 30,
+    "BASARI": 54,
+    "ISKALA": 10,
+    "DEVRILME": 6
+  },
+  "det_rate_mean": 0.4609202070236843,
+  "max_stale_median": 25.5,
+  "est_err_mean_cm": 7.2978601994602075,
+  "contact_vrel_p95": 0.8597707690733453,
+  "crash_vz_mean": 0.20569106823026242,
+  "crash_vxy_mean": 0.6277458816222523,
+  "wall_time_min": 10.216627939542134
+}

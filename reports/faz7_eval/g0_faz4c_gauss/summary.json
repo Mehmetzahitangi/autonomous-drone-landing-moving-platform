@@ -1,0 +1,45 @@
+{
+  "config": {
+    "tag": "g0_faz4c_gauss",
+    "model": "faz4c",
+    "sensor": "gauss",
+    "use_cbf": false,
+    "cam_cfg": {
+      "hz": null,
+      "latency_s": 0.0,
+      "latency_jitter_s": 0.0,
+      "degrade": false,
+      "exposure_s": 0.0,
+      "optics_sigma": 0.0,
+      "noise_std": 0.0,
+      "gain_range": [
+        1.0,
+        1.0
+      ],
+      "gain_jitter": 0.0,
+      "att_bias_deg": 0.0,
+      "att_noise_deg": 0.0,
+      "corner_refine": "subpix"
+    },
+    "n": 100,
+    "seed0": 0,
+    "ep_len": 8
+  },
+  "n": 100,
+  "success": 0.95,
+  "success_ci95": [
+    0.8882480347279118,
+    0.9784566385436864
+  ],
+  "outcomes": {
+    "BASARI": 95,
+    "KIRIM": 5
+  },
+  "det_rate_mean": 1.0,
+  "max_stale_median": 0.0,
+  "est_err_mean_cm": 2.662699826095405,
+  "contact_vrel_p95": 0.4978315071955039,
+  "crash_vz_mean": 0.10384699529607591,
+  "crash_vxy_mean": 0.6767006065462657,
+  "wall_time_min": 0.19325178464253742
+}

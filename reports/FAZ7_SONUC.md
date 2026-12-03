@@ -36,10 +36,9 @@ hatası** bulundu ve düzeltildi.
 ## 2. Bulunan hatalar
 | Hata | Etki | Düzeltme |
 |---|---|---|
-| **PID iç durumu bölümler arası taşınıyordu** (`DSLPIDControl.reset()` env reset'inde çağrılmıyordu) | Aynı seed sıralı koşuda farklı sonuç; faz6+kamera "uzaklaşma" çöküşü (%3) tamamen buydu → düzeltince %54 | `LandingAviary.reset`'te `ctrl.reset()`. **Sıralı bölüm koşan eski diag/eğitimler etkilenmiş olabilir** (bkz. ACIK_NOTLAR N8). |
+| **PID iç durumu bölümler arası taşınıyordu** (`DSLPIDControl.reset()` env reset'inde çağrılmıyordu) | Aynı seed sıralı koşuda farklı sonuç; faz6+kamera "uzaklaşma" çöküşü (%3) tamamen buydu → düzeltince %54 | `LandingAviary.reset`'te `ctrl.reset()`. **Sıralı bölüm koşan eski diag/eğitimler etkilenmiş olabilir**. |
 | Supervisor faz4c modunda hiç çağrılmıyordu (yalnız `use_residual=False` dalında) | Faz 7'deki "supervisor no-op" bunun sonucuydu, dropout değil | Supervisor kaldırıldı, yerine doğru bağlanmış alçalma kapısı |
 | `loadTexture` yanlış PyBullet client'ına (önceki oturum) | %100 dropout | `physicsClientId` |
-| `diag_integre.py` başlığı "faz4c CBF açık eğitildi" diyor | Yanlış: faz4c CBF'siz, faz6 CBF'li eğitildi | Not düzeltildi; eval scriptinde doğru eşleşme |
 
 ## 3. Deneyler ve sonuçlar
 
@@ -66,7 +65,6 @@ hatası** bulundu ve düzeltildi.
 ### 3c. "Önce hizalan, sonra in" kapısı (kazanan)
 Kural: yatay hata `tol = 0.10 + 0.30·h` içine girene kadar irtifa tut, yatayda pad'e git (hedef en fazla
 0.15 m ötede); 10 adımdan uzun ölçüm yoksa alçalma; h < 0.12 m'de iptal yok. Beklerken güdüm saati donar.
-Tarif: `reports/FAZ7_ADIM3_HIZALAN_SONRA_IN.md`.
 
 | Koşu (gerçekçi kamera, ep 12 s) | RL | Başarı (%95 GA) | KIRIM | ISKALA | TIMEOUT | Tespit |
 |---|---|---|---|---|---|---|
@@ -81,7 +79,7 @@ Tarif: `reports/FAZ7_ADIM3_HIZALAN_SONRA_IN.md`.
 - b1 vs b0: 31 kazanılan / 12 kaybedilen → **p = 0.005**. b3 vs b1: 12/12 → fark yok → en sade olan b1 seçildi.
 - Kapı kontrol tavanını bozmadı (IMM-EKF ideal ölçüm: 95 → 99%).
 
-### 3d. Residual'ın Faz 7 ortamında yeniden eğitimi (ACIK_NOTLAR N9)
+### 3d. Residual'ın Faz 7 ortamında yeniden eğitimi
 faz4c, kapının olmadığı, PID durum taşıma hatalı, 8 s'lik bir ortamda eğitilmişti (kapının "irtifa tut" fazını
 hiç görmedi). `rl/train_faz7.py`: aynı SAC tarifi (300k adım), IMM-EKF (ideal ölçüm), ama **kapı açık, PID
 reset düzeltilmiş, bölüm 12 s**. İki varyant: CBF kapalı (`faz7_res`) ve CBF açık (`faz7_res_cbf`). İkisi de
@@ -136,7 +134,6 @@ Yeniden eğitim: `python rl/train_faz7.py --cbf off --out reports/faz7_res` (~40
 ## 8. Dosyalar
 - Model: `reports/faz7_res/` (dağıtılan), `reports/faz7_res_cbf/` (karşılaştırma)
 - Kod: `rl/train_faz7.py` (eğitim), `perception/aruco_detector.py` (kamera modeli), `env/landing_aviary.py` (ölçüm kuyruğu, `_descent_gate`,
-  `align_cfg`, PID reset), `guidance/landing_guidance.py` (`hold` modu), `rl/eval_faz7.py`, `rl/reclassify_faz7.py`
+  `align_cfg`, PID reset), `guidance/landing_guidance.py` (`hold` modu), `rl/eval_faz7.py`
 - Sonuçlar: `reports/faz7_eval/<koşu>/{episodes.csv, summary.json}`, loglar `reports/faz7_eval/logs/`
-- Teşhis ve tarifler: `FAZ7_TESHIS_ve_COZUM_ONERILERI.md`, `FAZ7_ADIM2_YATAY_HIZ_ESLEME.md` (negatif sonuç),
-  `FAZ7_ADIM3_HIZALAN_SONRA_IN.md`, `LITERATUR_ORNEK_PROJELER.md`
+- Literatür karşılaştırması: `reports/LITERATUR_ORNEK_PROJELER.md`

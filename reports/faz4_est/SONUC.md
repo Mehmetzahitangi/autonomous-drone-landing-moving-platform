@@ -52,4 +52,4 @@ yani pratikte iniş performansını etkilemiyor. Tuning gerektirmez (gözlem).
 
 ## Sıradaki
 - **B) Residual RL** — ZEM/ZEV klasik güdüm tabanı (Faz 2) üstüne SAC artık (residual) politika.
-- **C) Zorlaştırma** — dikey heave (N3), curriculum, RARL (Faz 5).
+- **C) Zorlaştırma** — dikey heave, curriculum, RARL (Faz 5).

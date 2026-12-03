@@ -1,0 +1,48 @@
+{
+  "config": {
+    "tag": "t3_faz6_gercekci",
+    "model": "faz6",
+    "sensor": "aruco",
+    "use_cbf": true,
+    "cam_cfg": {
+      "hz": 15.0,
+      "latency_s": 0.1,
+      "latency_jitter_s": 0.02,
+      "degrade": true,
+      "exposure_s": 0.008,
+      "optics_sigma": 0.6,
+      "noise_std": 4.0,
+      "gain_range": [
+        0.6,
+        1.3
+      ],
+      "gain_jitter": 0.05,
+      "att_bias_deg": 0.5,
+      "att_noise_deg": 0.2,
+      "corner_refine": "subpix"
+    },
+    "n": 100,
+    "seed0": 0,
+    "ep_len": 8
+  },
+  "n": 100,
+  "success": 0.51,
+  "success_ci95": [
+    0.4134784047743415,
+    0.6057816990761385
+  ],
+  "outcomes": {
+    "KIRIM": 33,
+    "BASARI": 51,
+    "ISKALA": 12,
+    "TIMEOUT": 1,
+    "DEVRILME": 3
+  },
+  "det_rate_mean": 0.4747655452088992,
+  "max_stale_median": 25.0,
+  "est_err_mean_cm": 9.412259445722821,
+  "contact_vrel_p95": 0.7389554761402451,
+  "crash_vz_mean": 0.1749716226283392,
+  "crash_vxy_mean": 0.5924989034254335,
+  "wall_time_min": 5.361861697832743
+}

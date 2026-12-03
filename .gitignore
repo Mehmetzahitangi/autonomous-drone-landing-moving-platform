@@ -17,9 +17,6 @@ reports/sac_eval/
 *.pkl
 reports/*.mp4
 
-# Üçüncü parti doküman (6.5 MB, repoya gerekmez)
-pybullet_quickstartguide.pdf
-
 # gym-pybullet-drones örnek uçuş çıktıları (bize ait değil)
 results/
 
@@ -29,12 +26,13 @@ scripts/
 # Video üreticisi (şimdilik paylaşılmıyor)
 rl/make_video.py
 
-# Dahili çalışma notları (README hariç paylaşılmaz)
-CALISMA_PLANI.md
-KURULUM_ve_GORSELLESTIRME.md
-VIZYON_ve_UCTAN_UCA_GOREV.md
-ACIK_NOTLAR_TODO.md
-Proje hakkında.md
-RL in etkisi ve her fazda ne yapılıyor görev dağılımı.md
+# Dahili çalışma notları, süreç belgeleri, teşhis betikleri, arşiv (yerelde saklanır, paylaşılmaz)
+_calisma/
+
+# Faz 8 toplu ölçüm: ham uçuş kayıtları ve süreç logları (sonuç tabloları episodes*.csv repoda)
+reports/faz8_f/**/ucuslar/*.csv
+reports/faz8_f/**/px4_*.log
+reports/faz8_f/**/dugum_*.log
+!reports/faz8_f/g1_gecikme/dugum_*.log
 
 .DS_Store

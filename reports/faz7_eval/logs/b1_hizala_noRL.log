@@ -1,0 +1,123 @@
+pybullet build time: Oct 21 2026 17:42:15
+C:\Users\USER\miniconda3\envs\inis_drone\Lib\site-packages\gymnasium\spaces\box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+C:\Users\USER\miniconda3\envs\inis_drone\Lib\site-packages\gymnasium\spaces\box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+KONFIG: {"tag": "b1_hizala_noRL", "model": "faz4c", "sensor": "aruco", "use_cbf": false, "cam_cfg": {"hz": 15.0, "latency_s": 0.1, "latency_jitter_s": 0.02, "degrade": true, "exposure_s": 0.008, "optics_sigma": 0.6, "noise_std": 4.0, "gain_range": [0.6, 1.3], "gain_jitter": 0.05, "att_bias_deg": 0.5, "att_noise_deg": 0.2, "corner_refine": "subpix"}, "n": 100, "seed0": 0, "ep_len": 12.0, "env": {"align_cfg": {}}, "no_rl": true, "align_cfg": {"r0": 0.1, "k": 0.3, "vtol": null, "stale_max": 10, "commit_h": 0.12, "climb_after": null, "z_search": 0.6}}
+seed     sonuc  t(s)     vz   vxy horiz tespit% maxBayat estOrt estMax
+   0     KIRIM  8.17   0.16  0.60  0.19    74.8       21   6.1c  28.2c
+   1    BASARI 10.27   0.18  0.26  0.17    67.1       84   7.9c  22.6c
+   2    BASARI  6.17   0.10  0.16  0.01    90.3       13   4.0c   9.8c
+   3    BASARI  6.80   0.18  0.11  0.17    94.2        8   4.4c  14.3c
+   4   TIMEOUT 12.07   0.02  0.06  1.07    56.0      153  36.7c 126.4c
+   5     KIRIM  7.20   0.18  1.11  0.16    68.8       47  10.2c  28.9c
+   6    BASARI  4.33   0.07  0.45  0.11    77.3       27   6.1c  15.5c
+   7    ISKALA  9.27   0.08  0.18  0.98    69.3       49  17.1c 100.9c
+   8     KIRIM  8.87   0.07  0.75  0.15    72.4       31   7.8c  22.1c
+   9    BASARI  8.87   0.19  0.42  0.04    83.6       31   5.6c  12.8c
+  10    BASARI  5.90   0.08  0.11  0.18    89.9       13   4.4c  16.0c
+  11    BASARI  9.33   0.11  0.08  0.11    85.1       15   4.4c  15.4c
+  12     KIRIM  8.17   0.06  0.56  0.08    78.0       50   6.8c  22.2c
+  13    BASARI  6.50   0.17  0.15  0.12    81.6       23   6.2c  21.9c
+  14     KIRIM  7.63   0.17  0.50  0.30    80.9       27   6.4c  12.8c
+  15    BASARI  7.13   0.09  0.05  0.04    85.2       19   4.3c  14.9c
+  16     KIRIM  8.10   0.20  0.57  0.04    73.8       31   7.3c  21.2c
+  17    BASARI  8.50   0.20  0.21  0.05    55.5      107  17.5c  55.7c
+  18     KIRIM  5.80   0.17  1.07  0.02    79.5       18   7.1c  22.6c
+  19   TIMEOUT 12.07   0.01  0.43  0.54    53.3       89  17.7c  63.6c
+  20    BASARI  7.97   0.08  0.40  0.27    79.2       25   7.3c  20.3c
+  21    BASARI  6.40   0.23  0.05  0.07    59.8       67   6.8c  14.7c
+  22    BASARI  8.40   0.12  0.03  0.19    67.7       37   8.1c  21.2c
+  23    BASARI  5.97   0.28  0.06  0.19    65.6       35   8.2c  23.7c
+  24     KIRIM 10.87   0.21  0.73  0.14    73.8       45   9.9c  33.5c
+  25    BASARI  3.90   0.27  0.25  0.27    88.1        7   5.8c  17.0c
+  26    BASARI  7.97   0.10  0.36  0.18    85.8       16   7.3c  20.7c
+  27     KIRIM  9.50   0.18  0.80  0.07    60.1       52  10.3c  36.4c
+  28   TIMEOUT 12.07  -0.01  0.42  0.74    56.0      118  22.3c  71.7c
+  29    BASARI  7.77   0.09  0.14  0.10    92.3        8   4.7c  18.9c
+  30   TIMEOUT 12.07   0.00  0.13  0.98    53.8      149  26.8c 102.7c
+  31    BASARI  9.33   0.25  0.18  0.09    74.5       57   7.9c  29.2c
+  32    BASARI  9.87   0.12  0.29  0.11    50.3       73  11.5c  40.9c
+  33    BASARI  6.87   0.09  0.06  0.28    85.6       28   8.4c  32.9c
+  34    BASARI  6.90   0.02  0.42  0.25    76.9       46   5.8c  14.9c
+  35   TIMEOUT 12.07   0.02  0.13  0.69    42.9      202  27.7c  77.1c
+  36   TIMEOUT 12.07  -0.01  0.57  1.14    46.7      173  42.7c 122.7c
+  37    BASARI 11.47   0.08  0.49  0.30    73.4       67  10.8c  42.7c
+  38     KIRIM  5.67   0.10  1.29  0.10    75.6       23   9.3c  28.6c
+  39     KIRIM  7.00   0.21  0.56  0.29    68.9       47  11.3c  35.9c
+  40   TIMEOUT 12.07  -0.04  0.08  0.95    35.7      230  39.5c  96.0c
+  41    BASARI  5.70   0.19  0.23  0.15    91.9       13   4.5c  15.1c
+  42     KIRIM 10.83   0.05  0.57  0.10    69.9       36   7.7c  32.2c
+  43     KIRIM  5.50   0.08  0.53  0.04    88.0       18   5.5c  17.7c
+  44    BASARI  7.90   0.10  0.35  0.18    63.0       36   8.5c  22.8c
+  45   TIMEOUT 12.07  -0.04  0.17  0.41    78.0       43   8.6c  43.2c
+  46     KIRIM  4.07   0.12  0.70  0.13    87.1       14   7.3c  23.8c
+  47   TIMEOUT 12.07  -0.08  0.70  1.46    39.6      195  55.5c 146.6c
+  48    ISKALA  7.67   0.14  0.38  0.93    40.5      135  31.7c  93.1c
+  49     KIRIM  8.30   0.15  0.57  0.04    87.2       13   6.5c  15.4c
+  50    BASARI  7.43  -0.04  0.25  0.29    65.2       76  14.8c  50.9c
+  51     KIRIM  9.03   0.12  0.62  0.05    47.8       55   9.6c  41.1c
+  52    BASARI  7.80   0.10  0.12  0.11    88.1       13   3.9c  12.5c
+  53     KIRIM  9.53   0.11  0.73  0.29    65.3       71  11.5c  39.9c
+  54    BASARI  5.40   0.04  0.38  0.11    84.1       23   4.5c  11.6c
+  55   TIMEOUT 12.07   0.11  0.37  0.23    70.9       47  11.0c  35.7c
+  56    BASARI  4.20   0.02  0.21  0.29    68.8       37  10.3c  29.2c
+  57    ISKALA 11.03   0.08  0.11  1.10    41.6      150  29.2c 109.4c
+  58    BASARI  7.37  -0.03  0.41  0.29    64.9       74  17.1c  58.2c
+  59    BASARI  8.47   0.14  0.21  0.01    71.1       57   8.6c  29.0c
+  60    BASARI  8.87   0.06  0.19  0.08    79.9       23   5.7c  17.1c
+  61    BASARI  5.80   0.08  0.45  0.06    69.3       27   5.7c  14.0c
+  62    BASARI  7.20   0.16  0.19  0.22    66.1       33   8.3c  41.4c
+  63    BASARI  6.90   0.05  0.35  0.02    76.0       39   4.7c  15.9c
+  64     KIRIM  7.93   0.14  0.52  0.12    77.5       45   7.7c  20.5c
+  65    BASARI  4.30   0.12  0.14  0.07    86.2       12   4.1c  12.2c
+  66    BASARI  4.33   0.13  0.25  0.16    89.4       11   3.8c  12.5c
+  67    BASARI 10.40   0.08  0.39  0.13    63.7       43   7.2c  17.1c
+  68   TIMEOUT 12.07   0.00  0.28  0.83    41.8      208  33.5c  82.3c
+  69   TIMEOUT 12.07  -0.03  0.16  0.31    67.0       42  11.3c  83.2c
+  70     KIRIM  6.33   0.05  0.80  0.23    71.9       30   7.4c  25.1c
+  71    BASARI  9.93   0.23  0.36  0.12    90.7       11   7.1c  19.4c
+  72     KIRIM  8.63   0.05  1.10  0.15    75.4       25   7.7c  29.5c
+  73     KIRIM  7.13   0.17  0.69  0.04    63.0       55  10.6c  42.5c
+  74    ISKALA  8.87   0.16  0.06  0.44    59.0      105  13.2c  40.0c
+  75    BASARI  5.97   0.05  0.31  0.25    80.0       20   5.9c  28.0c
+  76     KIRIM  4.70   0.07  0.75  0.15    87.3       17   7.2c  24.6c
+  77    BASARI  5.17   0.16  0.45  0.18    92.3       10   5.7c  15.8c
+  78    BASARI 10.40   0.04  0.35  0.27    67.5       62  15.6c  56.1c
+  79   TIMEOUT 12.07  -0.04  0.47  1.26    60.4      129  27.6c 127.5c
+  80     KIRIM  5.37   0.34  1.17  0.07    76.5       21   8.4c  30.3c
+  81     KIRIM  8.20   0.28  1.22  0.06    77.4       19   8.6c  36.7c
+  82     KIRIM  3.63   0.11  0.62  0.21    89.1        8   7.5c  23.5c
+  83    BASARI  8.57   0.04  0.46  0.29    76.0       48  13.4c  46.1c
+  84    BASARI 10.27   0.02  0.13  0.20    45.2      149   9.4c  23.0c
+  85    BASARI  8.23   0.05  0.35  0.18    64.5       55   7.8c  35.5c
+  86    BASARI  6.63   0.11  0.26  0.11    90.0       12   4.3c  14.4c
+  87    BASARI  6.87   0.25  0.39  0.30    76.9       29   9.4c  28.6c
+  88    BASARI  7.47   0.10  0.34  0.26    77.9       37  10.2c  33.3c
+  89    BASARI  7.00   0.10  0.16  0.13    86.8       15   4.4c  10.3c
+  90    BASARI  5.73   0.24  0.44  0.05    78.2       19   6.0c  17.2c
+  91    ISKALA 11.93   0.13  0.48  0.42    40.6      193  33.4c  76.8c
+  92     KIRIM  6.23   0.09  0.53  0.09    73.4       31   6.6c  20.2c
+  93    BASARI  3.83   0.16  0.42  0.17    89.7       10   5.4c  19.0c
+  94    BASARI  8.43   0.02  0.44  0.29    70.9       42  12.3c  40.4c
+  95     KIRIM  5.63   0.24  0.91  0.08    82.4       15   6.1c  21.9c
+  96     KIRIM  5.97   0.21  1.06  0.04    73.3       35  10.4c  28.7c
+  97     KIRIM  9.90   0.18  0.90  0.04    77.9       49  11.8c  42.9c
+  98   TIMEOUT 12.07   0.01  0.18  0.56    47.8      181  26.2c  78.3c
+  99    BASARI  6.90   0.28  0.24  0.27    84.6       15   6.9c  32.5c
+
+======================================================================
+[b1_hizala_noRL] BASARI 52/100 = 52%   (%95 GA: 42–62%)
+sonuclar: {'KIRIM': 29, 'BASARI': 52, 'TIMEOUT': 14, 'ISKALA': 5}
+tespit orani ort: 71.9%   maks bayatlik medyan: 36 adim   kestirim hatasi ort: 11.4 cm
+bekleme orani ort: 33%   bolum suresi ort: 8.12 s
+KIRIM ort |vz|=0.15  ort vxy=0.78 m/s (hangisi buyukse sorun o)
+sure: 20.5 dk   cikti: C:\Zahit\PROJELER\Hareketli_Platforma_Otonom_Inis\reports\faz7_eval\b1_hizala_noRL

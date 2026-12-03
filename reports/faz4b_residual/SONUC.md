@@ -45,5 +45,5 @@ Denenen çözüm — **glide-slope** (alçalma hızını yatay hizaya bağla) + 
 + curriculum, ve kesin güvenlik için **CBF (Faz 6)**.
 
 ## Sıradaki
-- **Faz 4-C / robustluk** — platform domain randomization (faz/genlik/frekans/drift) + dikey heave (N3),
+- **Faz 4-C / robustluk** — platform domain randomization (faz/genlik/frekans/drift) + dikey heave,
   curriculum; yörünge pürüzsüzlüğü burada ilkeli ele alınır.

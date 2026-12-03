@@ -1,0 +1,21 @@
+{
+  "args": {
+    "cbf": "off",
+    "out": "reports/faz7_res",
+    "steps": 300000,
+    "seed": 0
+  },
+  "env_kwargs": {
+    "obs": "ObservationType.KIN",
+    "act": "ActionType.PID",
+    "use_cbf": "False",
+    "align_cfg": "{}",
+    "episode_len_sec": "12.0"
+  },
+  "sensor": "gauss (use_aruco=False)",
+  "algo": "SAC",
+  "buffer_size": 200000,
+  "batch_size": 256,
+  "ent_coef": "auto",
+  "started": "2026-11-08 18:53:31"
+}
